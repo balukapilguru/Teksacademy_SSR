@@ -245,6 +245,7 @@ const contactBar = data?.contactBar || data?.contactBar ;
           isAcademic={isAcademic}
           isCertification={isCertification}
           courseName={courseLabel}
+          courseSlug={coursename}
           bannerData={data.banner}
           formDetails={formDetails}
           branch={data?.branch}

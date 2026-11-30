@@ -26,6 +26,7 @@ import { useCourseFlow } from "./CourseFlowProvider";
 import ReusableForm from "../ReusableForm";
 import { blogsApplyBaseUrl, buildApiUrl } from "@/lib/apiBaseUrls";
 import Popupform from "../clientcomponents/forms/Popupform";
+import { applyIitCertifications } from "@/data/iitCertifications";
 
 // Course slug mapping
 const COURSE_SLUG_MAP = {
@@ -120,6 +121,7 @@ export default function CourseInfoTable({
   data,
   isSelfPaced = false,
   courseName = "",
+  courseSlug = "",
   branch = "course",
 }) {
   const router = useRouter();
@@ -157,7 +159,7 @@ export default function CourseInfoTable({
     "Action",
   ];
 
-  const universities = data?.universities?.length
+  const apiUniversities = data?.universities?.length
     ? data.universities
     : data?.offeringUniversity?.universityOfferings?.map((item) => ({
         universityName: item.program,
@@ -168,6 +170,8 @@ export default function CourseInfoTable({
         courseFee: item.courseFee,
         button: item.button,
       })) || [];
+
+  const universities = applyIitCertifications(apiUniversities, courseSlug);
 
   if (universities.length === 0) {
     return (
@@ -262,6 +266,20 @@ export default function CourseInfoTable({
                         <span className="text-sm font-semibold text-gray-800 whitespace-nowrap">
                           {row.universityName}
                         </span>
+                        {row.certifications?.length > 0 && (
+                          <ul className="mt-2 space-y-1.5 max-w-[280px]">
+                            {row.certifications.map((cert) => (
+                              <li key={cert.name} className="text-xs leading-snug">
+                                <span className="block font-medium text-gray-700">
+                                  {cert.name}
+                                </span>
+                                <span className="block text-gray-500">
+                                  {cert.instituteName}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </td>
 
                       {/* Images - Different sizes based on row */}
@@ -391,6 +409,21 @@ export default function CourseInfoTable({
                       <p className="text-white/80 text-sm mt-1 relative z-10">
                         {row.tagline}
                       </p>
+                    )}
+
+                    {row.certifications?.length > 0 && (
+                      <ul className="mt-3 space-y-2 relative z-10">
+                        {row.certifications.map((cert) => (
+                          <li key={cert.name} className="text-sm leading-snug">
+                            <span className="block font-medium text-white">
+                              {cert.name}
+                            </span>
+                            <span className="block text-xs text-white/75">
+                              {cert.instituteName}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
                     )}
                   </div>
 

@@ -146,6 +146,7 @@ export default async function Page({ params }) {
               formDetails: formDetails,
             }}
             courseName={coursename}
+            courseSlug={coursename}
   branch={branch}
           />
         </div>
