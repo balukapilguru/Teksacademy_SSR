@@ -19,6 +19,7 @@ import {
   buildPayload,
 } from "@/config/formConfig";
 import { storeBranchData } from "@/lib/branchStorage";
+import { useCourseFormSettings } from "@/components/coursePage/CourseFormScope";
 
 // Complete field configuration
 const ALL_FIELDS = {
@@ -210,6 +211,17 @@ export default function ReusableForm({
 
     value: course.heading || course.programName || course.title || course.name,
   }));
+  const { hiddenFields, branchOptions, branchLabel } = useCourseFormSettings();
+  // Branch select uses the course's own options/label when it sets them (key stays "branch")
+  const getFieldDef = (fieldId) => {
+    if (fieldId !== "branch") return ALL_FIELDS[fieldId];
+    if (branchOptions.length === 0 && !branchLabel) return ALL_FIELDS.branch;
+    return {
+      ...ALL_FIELDS.branch,
+      ...(branchLabel ? { label: branchLabel, placeholder: `Select the ${branchLabel}` } : {}),
+      ...(branchOptions.length > 0 ? { options: branchOptions } : {}),
+    };
+  };
   const getFieldsForType = useCallback(() => {
     const formFields = {
       default: ["name", "email", "phone", "course", "branch"],
@@ -228,13 +240,19 @@ export default function ReusableForm({
       Enquirynow: ["name", "email", "phone", "course", "branch"],
       RequestDemo: ["name", "email", "phone", "course", "branch"],
     };
-    return formFields[formType] || formFields.default;
-  }, [formType]);
+    return (formFields[formType] || formFields.default).filter(
+      (fieldId) => !hiddenFields.includes(fieldId),
+    );
+  }, [formType, hiddenFields]);
 
   const [formValues, setFormValues] = useState(() => {
     const initial = {};
     getFieldsForType().forEach((fieldId) => {
       initial[fieldId] = normalizeInitialValue(fieldId, initialValues[fieldId]);
+      // a single allowed branch is selected automatically
+      if (fieldId === "branch" && !initial[fieldId] && branchOptions.length === 1) {
+        initial[fieldId] = branchOptions[0];
+      }
     });
     return initial;
   });
@@ -390,7 +408,7 @@ export default function ReusableForm({
   // };
 
   const validateField = (fieldId, value) => {
-    const field = ALL_FIELDS[fieldId];
+    const field = getFieldDef(fieldId);
     if (!field) return "";
 
     if (field.required && !value?.toString().trim()) {
@@ -633,7 +651,7 @@ export default function ReusableForm({
   };
 
   const renderField = (fieldId) => {
-    const field = ALL_FIELDS[fieldId];
+    const field = getFieldDef(fieldId);
     if (!field) return null;
 
     const value = formValues[fieldId];
@@ -872,7 +890,7 @@ export default function ReusableForm({
             className={`w-full px-2 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500
               ${error ? "border-red-500 bg-red-50" : "border-gray-300 bg-white"}`}
           >
-            <option value="">Select Branch</option>
+            <option value="">{field.placeholder || "Select Branch"}</option>
             {field.options.map((opt) => (
               <option key={opt} value={opt}>
                 {opt.charAt(0).toUpperCase() + opt.slice(1)}

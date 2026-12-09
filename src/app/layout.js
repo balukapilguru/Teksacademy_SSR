@@ -54,9 +54,7 @@ async function getLetstalkAPI() {
   }
 }
 
-export default async function RootLayout({ children }) {
-  await getLetstalkAPI();
-
+export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       

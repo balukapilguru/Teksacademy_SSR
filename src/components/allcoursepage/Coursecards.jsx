@@ -63,21 +63,20 @@ const CourseCard = ({ course, onGetDetailsClick }) => {
   };
 
   return (
-    <div className="">
+    <div className="h-full">
       <div
-        className="group rounded-xl bg-white overflow-hidden 
+        className="group flex h-full flex-col rounded-xl bg-white overflow-hidden
              shadow-[0_4px_14px_rgba(0,0,0,0.08)] 
              border border-transparent hover:border-[#2a619d] transition-all duration-300 hover:shadow-xl"
       >
         {/* IMAGE WRAPPER */}
-        <div className="relative w-full h-48 overflow-hidden">
+        <div className="relative w-full aspect-[384/202] overflow-hidden bg-[#f3f6fb]">
           <Image
             src={GetData({ url: course?.image?.src })}
             alt={course.heading}
-            height={288}
-            width={192}
-            className="object-cover transition-all duration-500 
-                 group-hover:scale-105 h-48 w-full"
+            fill
+            sizes="(min-width: 1280px) 300px, (min-width: 640px) 50vw, 100vw"
+            className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
           />
 
           <div
@@ -88,7 +87,7 @@ const CourseCard = ({ course, onGetDetailsClick }) => {
         </div>
 
         {/* Content */}
-        <div className="p-4 space-y-3">
+        <div className="p-4 space-y-3 flex flex-1 flex-col">
           {/* Title */}
           <h3 className="text-md font-bold text-[#162f51] leading-snug line-clamp-2 min-h-[48px]">
             {course.heading}
@@ -99,7 +98,7 @@ const CourseCard = ({ course, onGetDetailsClick }) => {
             <div className="flex-1 bg-[#faf2ec] rounded-lg p-2">
               <div className="text-xs text-gray-500">💰 Fee</div>
               <div className="text-[#e6662a] text-sm font-bold">
-                ₹{formatIndianRupees(course.feeRange)} <span className="text-[10px] font-normal text-gray-500">+ GST</span>
+                {course.feeRange ? `₹${formatIndianRupees(course.feeRange)}` : "Contact"} <span className="text-[10px] font-normal text-gray-500">+ GST</span>
               </div>
             </div>
 
@@ -111,7 +110,8 @@ const CourseCard = ({ course, onGetDetailsClick }) => {
             </div>
           </div>
 
-          {/* Placement & Internship - Single Line */}
+          {/* Placement & Internship - Single Line (hidden when course.hidePlacementInfo is true) */}
+          {course.hidePlacementInfo !== true && (
           <div className="flex gap-2">
             <div className="flex-1 flex items-center justify-center gap-1.5 bg-[#e8f5e9] rounded-lg px-1 py-1.5">
               <span className="text-xs">🎯</span>
@@ -123,6 +123,7 @@ const CourseCard = ({ course, onGetDetailsClick }) => {
               <span className="text-[11px] font-semibold  text-[#1565c0]">100% Internship</span>
             </div>
           </div>
+          )}
 
           {/* Other Tags */}
           <div className="flex flex-wrap gap-1.5">
@@ -161,7 +162,7 @@ const CourseCard = ({ course, onGetDetailsClick }) => {
 
           {/* Buttons */}
           <div
-            className={`flex gap-3 mt-2 ${isSingle ? "justify-center" : "justify-between"}`}
+            className={`flex gap-3 mt-auto pt-2 ${isSingle ? "justify-center" : "justify-between"}`}
           >
             {buttons.slice().reverse().map((btn, index) => (
               <PrimaryButton

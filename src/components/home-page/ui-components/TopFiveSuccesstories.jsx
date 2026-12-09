@@ -8,7 +8,9 @@ import { IoIosArrowBack, IoIosArrowForward, IoMdClose } from "react-icons/io";
 import { FaPlay } from "react-icons/fa";
 
 const UnifiedSuccessStories = ({ data }) => {
-  const [activeTab, setActiveTab] = useState("placed");
+  // Courses can hide the Placed Students tab and show only Learning Experience.
+  const hidePlacedTab = Boolean(data?.hidePlacedTab);
+  const [activeTab, setActiveTab] = useState(hidePlacedTab ? "learning" : "placed");
   const [selectedVideo, setSelectedVideo] = useState(null);
   const [mobileIndex, setMobileIndex] = useState(0);
 
@@ -114,16 +116,18 @@ const UnifiedSuccessStories = ({ data }) => {
 
       {/* Tabs */}
       <div className="flex justify-center gap-4 mb-10 flex-wrap">
-        <button
-          onClick={() => setActiveTab("placed")}
-          className={`px-1 md:px-4 py-2 rounded-md transition ${
-            activeTab === "placed"
-              ? "bg-[#2a619d] text-white"
-              : "border border-[#2a619d] text-[#2a619d] hover:bg-[#2a619d] hover:text-white"
-          }`}
-        >
-          Placed Students
-        </button>
+        {!hidePlacedTab && (
+          <button
+            onClick={() => setActiveTab("placed")}
+            className={`px-1 md:px-4 py-2 rounded-md transition ${
+              activeTab === "placed"
+                ? "bg-[#2a619d] text-white"
+                : "border border-[#2a619d] text-[#2a619d] hover:bg-[#2a619d] hover:text-white"
+            }`}
+          >
+            Placed Students
+          </button>
+        )}
         <button
           onClick={() => setActiveTab("learning")}
           className={`px-1 md:px-4 py-2 rounded-md transition ${

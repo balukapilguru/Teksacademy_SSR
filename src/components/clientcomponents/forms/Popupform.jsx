@@ -2,6 +2,7 @@
 
 import React, { useMemo } from "react";
 import ReusableForm from "@/components/ReusableForm";
+import { CourseFormScope, useCourseFormSettings } from "@/components/coursePage/CourseFormScope";
 
 const getCourseLabel = (value) => {
   if (!value) return "";
@@ -11,8 +12,10 @@ const getCourseLabel = (value) => {
     return getCourseLabel(firstValue);
   }
   if (typeof value === "object") {
+    // formCourseName (set per course in the listing/course JSON) wins when present
     // Prefer human-readable fields; programName is usually a URL slug so use it last
     return (
+      value.formCourseName ||
       value.programName ||
       value.heading ||
       value.courseName ||
@@ -70,6 +73,9 @@ export default function Popupform({
   disableCourseField = false,
   courses = [],
 }) {
+  // When the course prop is only a name (e.g. opened from the course page's
+  // offering table), fall back to the course page's per-course form settings.
+  const inheritedSettings = useCourseFormSettings();
   if (!show) return null;
 
   const initialCourse = normalizeCourseInput(courseName) || normalizeCourseInput(course);
@@ -93,15 +99,21 @@ export default function Popupform({
         <div className="p-6 md:p-8 overflow-y-auto overscroll-contain">
           <h2 className="text-2xl font-semibold text-gray-900 mb-4">{title}</h2>
           <p className="text-sm text-gray-600 mb-6">{subtitle}</p>
-          <ReusableForm
-            formType={formType}
-            initialValues={initialValues}
-            onSubmit={onSubmit}
-            buttonText={buttonText}
-            successMessage={successMessage}
-            disableCourseField={disableCourseField}
-            courses={courses}
-          />
+          <CourseFormScope
+            hiddenFields={course?.formHiddenFields || inheritedSettings.hiddenFields}
+            branchOptions={course?.formBranchOptions || inheritedSettings.branchOptions}
+            branchLabel={course?.formBranchLabel || inheritedSettings.branchLabel}
+          >
+            <ReusableForm
+              formType={formType}
+              initialValues={initialValues}
+              onSubmit={onSubmit}
+              buttonText={buttonText}
+              successMessage={successMessage}
+              disableCourseField={disableCourseField}
+              courses={courses}
+            />
+          </CourseFormScope>
         </div>
       </div>
     </div>

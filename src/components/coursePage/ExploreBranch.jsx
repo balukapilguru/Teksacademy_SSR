@@ -27,6 +27,14 @@ const ExploreBranch = ({ branchLocation, data }) => {
     ? description[1]?.secondDescription || description[1]
     : description?.secondDescription;
 
+    const thirdDescription = Array.isArray(description) 
+    ? description[2]?.thirdDescription || description[2]
+    : description?.thirdDescription;
+
+    const fourthDescription = Array.isArray(description)
+    ? description[3]?.fourthDescription || description[3]
+    : description?.fourthDescription;
+
   return (
     <div className="main_container mx-auto px-4 lg:px-6 py-5 lg:py-3">
       {/* Heading Section */}
@@ -45,7 +53,7 @@ const ExploreBranch = ({ branchLocation, data }) => {
       <div className="flex flex-col lg:flex-row gap-8 w-full">
         {/* Description Text Section - Left Side (50%) */}
         <div className="w-full lg:w-1/2">
-          {(firstDescription || secondDescription) && (
+          {(firstDescription || secondDescription || thirdDescription || fourthDescription) && (
             <div>
               {firstDescription && (
                 <p className="text-gray-700 text-sm lg:text-base leading-relaxed mb-4 text-justify">
@@ -61,6 +69,21 @@ const ExploreBranch = ({ branchLocation, data }) => {
                     : secondDescription.secondDescription}
                 </p>
               )}
+              {thirdDescription && (
+                <p className="text-gray-700 text-sm lg:text-base leading-relaxed text-justify">
+                  {typeof thirdDescription === 'string' 
+                    ? thirdDescription 
+                    : thirdDescription.thirdDescription}
+                </p>
+              )}
+              {fourthDescription && (
+                <p className="text-gray-700 text-sm lg:text-base leading-relaxed text-justify">
+                  {typeof fourthDescription === 'string'
+                    ? fourthDescription
+                    : fourthDescription.fourthDescription}
+                </p>
+              )}
+
             </div>
           )}
         </div>

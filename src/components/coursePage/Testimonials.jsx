@@ -20,7 +20,9 @@ const convertToEmbedUrl = (url) => {
 export default function Testimonials({ data }) {
   const { tabs, studentVoices, testimonialCards, heading } = data;
 // console.log(studentVoices,testimonialCards,"testimonialCardstestimonialCards")
-  const [activeTab, setActiveTab] = useState("studentVoices");
+  const safeTabs = tabs || [];
+  // Open on the first tab the course provides (falls back to Student Voices)
+  const [activeTab, setActiveTab] = useState(safeTabs[0]?.value || "studentVoices");
   const [index2, setIndex2] = useState(0);
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
   const [modalVideo, setModalVideo] = useState(null);
@@ -153,7 +155,6 @@ export default function Testimonials({ data }) {
 
   const safeStudentVoices = studentVoices || [];
   const safeTestimonialCards = testimonialCards || [];
-  const safeTabs = tabs || [];
 
   return (
     <section

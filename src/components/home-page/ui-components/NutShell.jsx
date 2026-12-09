@@ -100,7 +100,7 @@ export default function Nutshell({ data, courseData, courseName = "", university
         <div className="mb-5 flex justify-center ">
           <Image
             src={GetData({ url: image?.mobile })}
-            alt={image?.alt}
+            alt={image?.alt || "Career services illustration"}
             width={500}
             height={500}
             className="w-[88%] rounded-2xl"
@@ -137,7 +137,7 @@ export default function Nutshell({ data, courseData, courseName = "", university
                   >
                     <Image
                       src={GetData({ url: item.icon.url })}
-                      alt={item.icon.name}
+                      alt={item.icon?.name || item.title || "Career service icon"}
                       width={28}
                       height={28}
                       className="w-6 h-6 object-contain flex-shrink-0"
@@ -238,7 +238,7 @@ export default function Nutshell({ data, courseData, courseName = "", university
                 <div key={index} className="flex items-center gap-3">
                   <Image
                     src={GetData({ url: item.icon.url })}
-                    alt={item.icon.name}
+                    alt={item.icon?.name || item.title || "Career service icon"}
                     width={100}
                     height={100}
                     className="w-12 h-12 object-fill"
@@ -282,14 +282,14 @@ export default function Nutshell({ data, courseData, courseName = "", university
           <div className="flex justify-center items-center mb-6 lg:mb-0">
             <Image
               src={GetData({ url: image?.mobile })}
-              alt={image?.alt}
+              alt={image?.alt || "Career services illustration"}
               width={500}
               height={500}
               className="lg:hidden w-[80%]"
             />
             <Image
               src={GetData({ url: isBFSI ? image?.desktop : image?.desktop })}
-              alt={image?.alt}
+              alt={image?.alt || "Career services illustration"}
               width={700}
               height={700}
               className="hidden lg:block w-[90%]"
