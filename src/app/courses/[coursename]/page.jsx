@@ -1,10 +1,11 @@
 import { getCourseData } from "@/lib/getCourseData";
+import { CourseFormScope } from "@/components/coursePage/CourseFormScope";
 
 export async function generateMetadata({ params }) {
-      const { coursename } = await params;
+  const { coursename } = await params;
   const canonical = `https://teksacademy.com/courses/${coursename}`;
   try {
-    const data = await getCourseData(params.coursename);
+    const data = await getCourseData(coursename);
 
     return {
       title: data?.meta?.title || "Tekacademy Courses",
@@ -111,12 +112,11 @@ const getCourseLabelFromSlug = (slug = "") => {
    PAGE
 ===================================================== */
 export default async function Page({ params }) {
-  const { coursename } = params;
+  const { coursename } = await params;
 
   let data;
   try {
     data = await getCourseData(coursename);
-    console.log(data.downloadOurCourseBrochure, "datadownloadOurCourseBrochure");
   } catch {
     return (
       <div className="p-6 text-red-600 text-center">
@@ -183,7 +183,9 @@ export default async function Page({ params }) {
   const excelSectionData = data?.excel || data?.Excel;
 const contactBar = data?.contactBar || data?.contactBar ;
 
+  // formCourseName (set in the course JSON) overrides the course name used by every form on the page
   const courseLabel =
+    data?.formCourseName ||
     getCourseLabelValue(data?.banner?.mainHeading) ||
     getCourseLabelValue(data?.mainHeading) ||
     getCourseLabelValue(data?.name) ||
@@ -257,7 +259,7 @@ const contactBar = data?.contactBar || data?.contactBar ;
 {data?.advancedTools && (
         <ToolsAndFeatures data={data.advancedTools} />
       )}
-      {data?.industryProjects && (
+      {data?.industryProjects && !data?.hideIndustryProjects && (
         <IndustryProjects data={data.industryProjects} />
       )}
 
@@ -426,6 +428,11 @@ const contactBar = data?.contactBar || data?.contactBar ;
      RENDER
   ===================================================== */
   return (
+    <CourseFormScope
+      hiddenFields={data?.formHiddenFields || []}
+      branchOptions={data?.formBranchOptions || []}
+      branchLabel={data?.formBranchLabel || ""}
+    >
     <>
       {schemaData && (
         <script
@@ -476,12 +483,18 @@ const contactBar = data?.contactBar || data?.contactBar ;
            {isCertification && (
           <>
             <div className="rounded-lg pt-5">
-              <Excel data={excelSectionData} courseName={courseLabel} />
+              <Excel
+                data={excelSectionData}
+                courseName={courseLabel}
+                hideBlueItems={Boolean(data?.hideExcelBlueItems)}
+              />
             </div>
 
-            <div className="main_container rounded-lg bg-[#fbf5f6] ">
-              <Nutshell data={careerServicesData} courseName={courseLabel} />
-            </div>
+            {!data?.hideCareerServices && (
+              <div className="main_container rounded-lg bg-[#fbf5f6] ">
+                <Nutshell data={careerServicesData} courseName={courseLabel} />
+              </div>
+            )}
           </>
         )}
 
@@ -505,5 +518,6 @@ const contactBar = data?.contactBar || data?.contactBar ;
                 </div>
       </div>
     </>
+    </CourseFormScope>
   );
 }

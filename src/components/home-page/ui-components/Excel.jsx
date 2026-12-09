@@ -159,7 +159,7 @@ function DesktopFeatureRow({ imgSrc, alt, title, description, accent }) {
 }
 
 /* ─── Main Component ──────────────────────────────────────── */
-export default function Excel({ data, courseName, courses = [] }) {
+export default function Excel({ data, courseName, courses = [], hideBlueItems = false }) {
   const router = useRouter();
   const [showForm, setShowForm] = useState(false);
   // console.log(data, "data in excel");
@@ -222,6 +222,13 @@ export default function Excel({ data, courseName, courses = [] }) {
     }
   };
 
+  // Certification courses (PMP, Scrum, FDE) hide the TIH IIT and Internship items. The 100% Job Assistance item stays visible.
+  const isHiddenItem = (item) =>
+    hideBlueItems &&
+    (item.title === "TIH IIT" || item.title === "Internship");
+  const visibleOrangeItems = orangeItems.filter((item) => !isHiddenItem(item));
+  const visibleBlueItems = blueItems.filter((item) => !isHiddenItem(item));
+
   return (
     <>
       {/* ════════════════════════════════════════
@@ -272,11 +279,11 @@ export default function Excel({ data, courseName, courses = [] }) {
         <div className="px-4 pb-6">
           <div className="grid grid-cols-2 gap-2.5">
             {/* Interleave orange + blue so the grid looks balanced */}
-            {orangeItems.map((item, i) => (
+            {visibleOrangeItems.map((item, i) => (
               <React.Fragment key={`pair-${i}`}>
                 <FeaturePill {...item} accent="orange" />
-                {blueItems[i] && (
-                  <FeaturePill {...blueItems[i]} accent="blue" />
+                {visibleBlueItems[i] && (
+                  <FeaturePill {...visibleBlueItems[i]} accent="blue" />
                 )}
               </React.Fragment>
             ))}
@@ -316,7 +323,9 @@ export default function Excel({ data, courseName, courses = [] }) {
 
               {/* Trust badges */}
               <div className="flex items-center gap-4 mt-1">
-                {["TIH IIT Approved", "100% Placement", "Live Classes"].map(
+                {["TIH IIT Approved", "100% Placement", "Live Classes"]
+                  .filter((badge) => !(hideBlueItems && badge.startsWith("TIH")))
+                  .map(
                   (badge) => (
                     <div key={badge} className="flex items-center gap-1">
                       <span className="text-teal-400 text-xs">✓</span>
@@ -417,7 +426,7 @@ export default function Excel({ data, courseName, courses = [] }) {
                   {/* Orange column */}
                   <div className="flex items-center">
                     <div className="flex flex-col gap-y-4 2xl:gap-y-8 3xl:gap-y-10">
-                      {orangeItems.map((item, index) => (
+                      {visibleOrangeItems.map((item, index) => (
                         <DesktopFeatureRow
                           key={index}
                           {...item}
@@ -429,7 +438,7 @@ export default function Excel({ data, courseName, courses = [] }) {
                   {/* Blue column */}
                   <div className="flex items-center">
                     <div className="flex flex-col gap-y-4 2xl:gap-y-8 3xl:gap-y-10">
-                      {blueItems.map((item, index) => (
+                      {visibleBlueItems.map((item, index) => (
                         <DesktopFeatureRow
                           key={index}
                           {...item}

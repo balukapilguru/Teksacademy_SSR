@@ -163,6 +163,7 @@ export default function CourseInfoTable({
     ? data.universities
     : data?.offeringUniversity?.universityOfferings?.map((item) => ({
         universityName: item.program,
+        programs: item.programs,
         image: item.image,
         accreditations: item.trainingMode,
         rating: item.rating,
@@ -225,7 +226,10 @@ export default function CourseInfoTable({
         <div className="mt-6 md:mt-10">
           {/* DESKTOP TABLE - FULL WIDTH WITH PROPER BORDERS */}
           <div className="hidden lg:block w-full overflow-hidden">
-            <table className="w-full border-collapse">
+            <table
+              className="w-full border-collapse"
+              style={{ display: "table", width: "100%" }}
+            >
               <thead>
                 <tr className="text-white text-xs md:text-sm bg-[#47557c]">
                   <th className="px-4 py-3 text-left font-semibold whitespace-nowrap border border-white/30">
@@ -288,17 +292,17 @@ export default function CourseInfoTable({
                           {images.slice(0, 3).map((img, i) => (
                             <div
                               key={i}
-                              className="relative flex-shrink-0 bg-white rounded-lg border border-gray-200 p-1 shadow-sm hover:shadow-md transition-all duration-200"
+                              className="relative max-w-full bg-white rounded-lg border border-gray-200 p-1 shadow-sm hover:shadow-md transition-all duration-200"
                             >
                               <Image
                                 src={GetData({ url: img?.src })}
                                 alt={img?.alt || `Institute ${i + 1}`}
                                 
-                                width={100}
-                                height={100}
+                                width={240}
+                                height={80}
                                 // width={isSecondRow ? 170 : 140}
                                 // height={isSecondRow ? 60 : 60}
-                                className={`object-contain w-auto ${isSecondRow ? "h-20" : "h-12"}`}
+                                className={`object-contain w-auto max-w-full ${isSecondRow ? "h-20" : "h-12"}`}
                                 onError={() =>
                                   handleImageError(`${index}-${i}`)
                                 }

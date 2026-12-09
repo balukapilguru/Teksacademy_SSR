@@ -90,6 +90,7 @@ const courseDisplayName =
                 src={GetData({ url: imageSrc })}
                 alt={imageAlt}
                 className="rounded-xl shadow-lg border border-gray-200 object-cover"
+                style={{ objectPosition: overViewImage?.objectPosition || "center" }}
                 width={700}
                 height={400}
               />

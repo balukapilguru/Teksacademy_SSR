@@ -417,7 +417,7 @@ export default function CoursesClient() {
                 {courses.map((course, index) => (
                   <div
                     key={course.id ?? `${course.programName || "course"}-${index}`}
-                    className="rounded-lg hover:shadow-lg transition"
+                    className="h-full rounded-lg hover:shadow-lg transition"
                   >
                     <CourseCard
                       course={course}

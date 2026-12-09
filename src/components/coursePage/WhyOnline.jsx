@@ -76,6 +76,16 @@ const WhyOnline = ({ data }) => {
                       {data.description[1].secondDescription}
                     </p>
                   )}
+                    {data?.description?.[2]?.thirdDescription && (
+                    <p className="text-md text-justify md:text-lg text-gray-600 leading-relaxed font-normal">
+                      {data.description[2].thirdDescription}
+                    </p>
+                  )}
+                  {data?.description?.[3]?.fourthDescription && (
+                    <p className="text-md text-justify md:text-lg text-gray-600 leading-relaxed font-normal">
+                      {data.description[3].fourthDescription}
+                    </p>
+                  )}
                 </motion.div>
               )}
             </AnimatePresence>

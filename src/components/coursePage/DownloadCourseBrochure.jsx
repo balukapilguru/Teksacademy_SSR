@@ -83,6 +83,8 @@ const DownloadCourseBrochure = ({
   isSelfPaced = false,
 }) => {
   const [showModal, setShowModal] = useState(false);
+  const [showAllHighlights, setShowAllHighlights] = useState(false);
+  const HIGHLIGHTS_PREVIEW_COUNT = 7;
   const courseDisplayName =
     courseLabel ||
     courseName ||
@@ -181,8 +183,11 @@ const DownloadCourseBrochure = ({
           )}
 
           {/* Highlights */}
-          <ul className="space-y-3 text-gray-800 mb-6">
-            {data?.highlights?.map((point, idx) => (
+          <ul className="space-y-3 text-gray-800 mb-2">
+            {(showAllHighlights
+              ? data?.highlights
+              : data?.highlights?.slice(0, HIGHLIGHTS_PREVIEW_COUNT)
+            )?.map((point, idx) => (
               <li
                 key={idx}
                 className="flex items-center text-md md:text-lg gap-3 px-3"
@@ -192,6 +197,18 @@ const DownloadCourseBrochure = ({
               </li>
             ))}
           </ul>
+          {data?.highlights?.length > HIGHLIGHTS_PREVIEW_COUNT && (
+            <button
+              type="button"
+              onClick={() => setShowAllHighlights((prev) => !prev)}
+              className="ml-6 mb-6 text-[#2a619d] font-semibold text-sm md:text-base hover:underline cursor-pointer"
+              aria-expanded={showAllHighlights}
+            >
+              {showAllHighlights
+                ? "View less"
+                : `View more (${data.highlights.length - HIGHLIGHTS_PREVIEW_COUNT} more)`}
+            </button>
+          )}
 
           {data?.button && (
             <PrimaryButton
