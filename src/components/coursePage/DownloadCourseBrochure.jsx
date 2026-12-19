@@ -11,6 +11,7 @@ import { RiArrowRightBoxFill } from "react-icons/ri";
 import Popupform from "@/components/clientcomponents/forms/Popupform";
 import { coursesList } from "@/data/courses";
 import { blogsApplyBaseUrl, buildApiUrl } from "@/lib/apiBaseUrls";
+import RichTextRenderer from "./RichTextRenderer";
 
 const normalizeCourseText = (value) => {
   if (!value) return "";
@@ -172,7 +173,11 @@ const DownloadCourseBrochure = ({
 
           {/* Description */}
           <div className="text-md md:text-lg text-gray-600 text-justify leading-relaxed mb-4">
-            {data?.description}
+            {data?.description?.type === "richText" ? (
+              <RichTextRenderer content={data.description.content} />
+            ) : (
+              data?.description
+            )}
           </div>
 
           {/* Sub Heading */}

@@ -6,6 +6,13 @@ import LegacyCard from "../coursePage/LegacyCard";
 import CoursepageHeading from "../../utility/CoursepageHeading";
 import RichTextRenderer from "./RichTextRenderer";
 
+const renderParagraph = (value) =>
+  value?.type === "richText" ? (
+    <RichTextRenderer content={value.content} />
+  ) : (
+    value
+  );
+
 const WhyOnline = ({ data }) => {
   const [expanded, setExpanded] = useState(false);
 
@@ -68,22 +75,22 @@ const WhyOnline = ({ data }) => {
                 >
                   {data?.description?.[0]?.firstDescription && (
                     <p className="text-md text-justify md:text-lg text-gray-600 leading-relaxed font-normal">
-                      {data.description[0].firstDescription}
+                      {renderParagraph(data.description[0].firstDescription)}
                     </p>
                   )}
                   {data?.description?.[1]?.secondDescription && (
                     <p className="text-md text-justify md:text-lg text-gray-600 leading-relaxed font-normal">
-                      {data.description[1].secondDescription}
+                      {renderParagraph(data.description[1].secondDescription)}
                     </p>
                   )}
                     {data?.description?.[2]?.thirdDescription && (
                     <p className="text-md text-justify md:text-lg text-gray-600 leading-relaxed font-normal">
-                      {data.description[2].thirdDescription}
+                      {renderParagraph(data.description[2].thirdDescription)}
                     </p>
                   )}
                   {data?.description?.[3]?.fourthDescription && (
                     <p className="text-md text-justify md:text-lg text-gray-600 leading-relaxed font-normal">
-                      {data.description[3].fourthDescription}
+                      {renderParagraph(data.description[3].fourthDescription)}
                     </p>
                   )}
                 </motion.div>

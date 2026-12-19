@@ -288,6 +288,15 @@ const BlogDetails = () => {
     );
   }
 
+  if (!blogDetailes) {
+    return (
+      <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-6">
+        <h1 className="text-2xl font-semibold text-slate-800">Blog not found</h1>
+        <p className="mt-2 text-slate-500">This article is no longer available.</p>
+      </div>
+    );
+  }
+
   return (
     <>
       <div className="main_container">
