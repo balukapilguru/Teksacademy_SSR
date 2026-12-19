@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import CoursepageHeading from "../../utility/CoursepageHeading";
 // import { HiArrowRightCircle } from "react-icons/lia";
 import { HiArrowRightCircle } from "react-icons/hi2";
+import RichTextRenderer from "./RichTextRenderer";
 
 // import { HiArrowRightCircle } from "react-icons/io";
 
@@ -124,7 +125,7 @@ const Page = ({ data }) => {
                 {tabsData?.[sec.value]?.keyPoints?.map((point, i) => (
                   <li key={i} className="flex items-start gap-2 text-gray-800">
                     <HiArrowRightCircle className="text-[#2a619d] mt-1 w-5 h-5 flex-shrink-0" />
-                    <span>{point}</span>
+                    <span>{point?.type === "richText" ? <RichTextRenderer content={point.content} /> : point}</span>
                   </li>
                 )) || <p className="text-gray-500">No points available.</p>}
               </ul>
@@ -178,7 +179,7 @@ const Page = ({ data }) => {
                         className="flex items-start gap-2 text-gray-800"
                       >
                         <HiArrowRightCircle className="text-[#2a619d] mt-1 w-5 h-5 flex-shrink-0" />
-                        <span>{point}</span>
+                        <span>{point?.type === "richText" ? <RichTextRenderer content={point.content} /> : point}</span>
                       </li>
                     )) || <p className="text-gray-500">No points available.</p>}
                   </ul>

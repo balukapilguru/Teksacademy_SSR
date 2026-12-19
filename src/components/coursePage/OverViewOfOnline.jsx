@@ -105,7 +105,17 @@ const courseDisplayName =
                 {/* <p className="text-justify">{description}</p>
                */}
                 <div className="text-justify">
-                  {description?.type === "richText" ? (
+                  {Array.isArray(description) ? (
+                    description.map((para, i) => (
+                      <p key={i} className="mb-4">
+                        {para?.type === "richText" ? (
+                          <RichTextRenderer content={para.content} />
+                        ) : (
+                          para
+                        )}
+                      </p>
+                    ))
+                  ) : description?.type === "richText" ? (
                     <RichTextRenderer content={description.content} />
                   ) : (
                     description
@@ -117,7 +127,13 @@ const courseDisplayName =
                     <span className="flex-shrink-0 w-8 h-8 mr-1 flex items-center justify-center text-[#2a619d]">
                       <GiPentarrowsTornado />
                     </span>
-                    <p className="flex-1">{point}</p>
+                    <p className="flex-1">
+                      {point?.type === "richText" ? (
+                        <RichTextRenderer content={point.content} />
+                      ) : (
+                        point
+                      )}
+                    </p>
                   </div>
                 ))}
               </div>

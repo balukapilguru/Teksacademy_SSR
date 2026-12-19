@@ -8,6 +8,7 @@ import { PiArrowBendDoubleUpRightLight } from "react-icons/pi";
 import Popupform from "../clientcomponents/forms/Popupform";
 import Heading from "@/utility/Heading";
 import PrimaryButton from "@/utility/PrimaryButton";
+import RichTextRenderer from "./RichTextRenderer";
 import { blogsApplyBaseUrl, buildApiUrl } from "@/lib/apiBaseUrls";
 
 const ReserveYourSpots = ({ data, formDetails, courseName = "", branch = "Course", source }) => {
@@ -97,7 +98,13 @@ const ReserveYourSpots = ({ data, formDetails, courseName = "", branch = "Course
                         <PiArrowBendDoubleUpRightLight 
                           className="text-[#2a619d] text-xl mt-1"
                         />
-                        <span>{highlight}</span>
+                        <span>
+                          {highlight?.type === "richText" ? (
+                            <RichTextRenderer content={highlight.content} />
+                          ) : (
+                            highlight
+                          )}
+                        </span>
                       </li>
                     ))}
                   </ul>

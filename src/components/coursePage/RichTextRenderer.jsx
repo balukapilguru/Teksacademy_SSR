@@ -5,7 +5,11 @@ const RichTextRenderer = ({ content = [] }) => {
     <>
       {content.map((item, index) => {
         if (item.type === "text") {
-          return <span key={index}>{item.value}</span>;
+          return item.bold ? (
+            <strong key={index}>{item.value}</strong>
+          ) : (
+            <span key={index}>{item.value}</span>
+          );
         }
 
         if (item.type === "link") {

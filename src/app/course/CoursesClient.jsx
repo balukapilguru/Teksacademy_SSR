@@ -198,7 +198,7 @@ export default function CoursesClient() {
         }
 
         params.append("page", String(currentPage));
-        params.append("limit", String(pageSize));
+        params.append("pageSize", String(pageSize));
 
         const url = `${baseUrl}/api/v1/course?${params.toString()}`;
         const res = await fetch(url, {

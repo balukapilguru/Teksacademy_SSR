@@ -7,6 +7,7 @@ import GetData from "@/utility/GetData";
 import CoursepageHeading from "@/utility/CoursepageHeading";
 import ReusableForm from "@/components/ReusableForm";
 import { PiArrowBendDoubleUpRightLight } from "react-icons/pi";
+import RichTextRenderer from "./RichTextRenderer";
 import { blogsApplyBaseUrl, buildApiUrl } from "@/lib/apiBaseUrls";
 
 const ReserveYourSpot = ({  data,
@@ -133,7 +134,13 @@ const initialValues = {
                           className="text-[#2a619d] mt-[2px] flex-shrink-0"
                           size={22}
                         />
-                        <span className="leading-snug">{highlight}</span>
+                        <span className="leading-snug">
+                          {highlight?.type === "richText" ? (
+                            <RichTextRenderer content={highlight.content} />
+                          ) : (
+                            highlight
+                          )}
+                        </span>
                       </li>
                     ))}
                   </ul>

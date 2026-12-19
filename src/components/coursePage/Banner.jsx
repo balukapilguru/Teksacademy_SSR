@@ -6,6 +6,7 @@ import bgImage from "@/app/assets/course-banner/bgt3.png";
 import Particles from "../coursePage/Particles";
 import GetData from "@/utility/GetData";
 import Bannerheading from "@/utility/Bannerheading";
+import RichTextRenderer from "../coursePage/RichTextRenderer";
 import PrimaryButton from "@/utility/PrimaryButton";
 import Popupform from "../clientcomponents/forms/Popupform";
 import { toast } from "react-hot-toast";
@@ -154,7 +155,11 @@ const Banner = ({
             className="mt-4"
           />
 
-          {data.description ? (
+          {data.description?.type === "richText" ? (
+            <div className="mt-2 text-gray-300 text-base text-justify sm:text-lg leading-relaxed">
+              <RichTextRenderer content={data.description.content} />
+            </div>
+          ) : data.description ? (
             <div className="mt-2 text-gray-300 text-base text-justify sm:text-lg leading-relaxed">
               {data.description}
             </div>

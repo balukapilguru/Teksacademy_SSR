@@ -26,6 +26,9 @@ const SuccessStories = ({ successStoriesData }) => {
 
   const heading = successStoriesData?.heading || ["Our Success", "Stories"];
 
+  // Placement cards section is hidden for both tabs. Set to true to show it again.
+  const SHOW_PLACEMENT_CARDS = false;
+
   const maxLength = Math.min(videoCards.length, placementCards.length);
    const videoRef = useRef(null);
    const modalRef = useRef(null);
@@ -189,7 +192,8 @@ const SuccessStories = ({ successStoriesData }) => {
         </div>
 
         {/* ── PLACEMENT CARDS ── */}
-
+        {SHOW_PLACEMENT_CARDS && (
+        <>
         {/* DESKTOP: 4-col grid — untouched */}
         <div className="hidden sm:grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 gap-6">
           {placementCards.length === 0 ? (
@@ -200,7 +204,12 @@ const SuccessStories = ({ successStoriesData }) => {
             placementCards.map((item, index) => (
               <div
                 key={`placement-${index}`}
-                className="rounded-lg overflow-hidden hover:shadow-lg transition"
+                onClick={() =>
+                  item?.videoUrl && setSelectedVideo(item?.videoUrl)
+                }
+                className={`rounded-lg overflow-hidden hover:shadow-lg transition ${
+                  item?.videoUrl ? "cursor-pointer group" : ""
+                }`}
               >
                 <div className="relative aspect-video">
                   <Image
@@ -208,6 +217,13 @@ const SuccessStories = ({ successStoriesData }) => {
                     alt={item.image?.alt || item.name}
                     fill
                   />
+                  {item.videoUrl && (
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">
+                      <div className="bg-white rounded-full p-3 text-[#2a619d] text-xl">
+                        ▶
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             ))
@@ -272,6 +288,8 @@ const SuccessStories = ({ successStoriesData }) => {
             </div>
           )}
         </div>
+        </>
+        )}
       </div>
 
       {/* VIDEO MODAL — untouched */}
