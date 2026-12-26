@@ -142,7 +142,7 @@ export default function CoursesClient() {
   const [pageLoading, setPageLoading] = useState(true);
   const [selectedDomain, setSelectedDomain] = useState(null); // FIX: keep domain state
 
-  const pageSize = 9;
+  const pageSize = 12;
   const baseUrl =
     process.env.NEXT_PUBLIC_TEKS_SSR_API_URL ||
     process.env.NEXT_TEKS_SSR_API_URL;

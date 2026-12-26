@@ -282,7 +282,7 @@ export default function CoursesClient() {
 
   const [pageLoading, setPageLoading] = useState(true);
 
-  const pageSize = 9;
+  const pageSize = 12;
   const baseUrl = process.env.NEXT_PUBLIC_TEKS_SSR_API_URL || process.env.NEXT_TEKS_SSR_API_URL;
 
   // ================================
@@ -410,6 +410,21 @@ export default function CoursesClient() {
   useEffect(() => {
     setCurrentPage(1);
   }, [selectedCategory, selectedSubCategory, selectedProgram, searchTerm]);
+
+  // ================================
+  // SCROLL TO LIST TOP ON PAGE CHANGE
+  // ================================
+
+  const listTopRef = useRef(null);
+  const skipInitialScroll = useRef(true);
+
+  useEffect(() => {
+    if (skipInitialScroll.current) {
+      skipInitialScroll.current = false;
+      return;
+    }
+    listTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [currentPage]);
 
   // ================================
   // HANDLE PROGRAM FILTER
@@ -705,7 +720,7 @@ export default function CoursesClient() {
               </div>
             </div>
           </div>
-          <div className="mb-4 mt-4">
+          <div className="mb-4 mt-4" ref={listTopRef}>
             {loading ? (
               <div className="flex justify-center items-center h-72">
                 <Loader />
