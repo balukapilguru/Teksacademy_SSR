@@ -18,6 +18,9 @@ const COURSE_OPTIONS = [
   "Advanced Excel",
   "Revit MEP Certification",
   "Business Analytics",
+   "Project Management Professional",
+        "Scrum Master",
+        "Forward Deployed Engineer",
 ];
 
 const WEBINAR_SOURCES = ["webinarsform"];
@@ -325,19 +328,19 @@ const FORM_CONFIGS = {
   // },
 
   ebook: {
-  fields: ["name", "email", "phone", "course", "branch"],
-  buttonText: "Download E-Book",
-  successMessage: "Your e-book is opening in a new tab.",
-  payloadMap: DEFAULT_PAYLOAD_MAP,
-  staticPayload: {
-    source: EBOOK_SOURCES[0],
-    crm_source: EBOOK_SOURCES[0],
-    sourceId: EBOOK_SOURCES[0],
-    form_type: "ebook",
-    referredby: "ebook",
-    timestamp: () => new Date().toISOString(),
+    fields: ["name", "email", "phone", "course", "branch"],
+    buttonText: "Download E-Book",
+    successMessage: "Your e-book is opening in a new tab.",
+    payloadMap: DEFAULT_PAYLOAD_MAP,
+    staticPayload: {
+      source: EBOOK_SOURCES[0],
+      crm_source: EBOOK_SOURCES[0],
+      sourceId: EBOOK_SOURCES[0],
+      form_type: "ebook",
+      referredby: "ebook",
+      timestamp: () => new Date().toISOString(),
+    },
   },
-},
 
 
   // Form: home
@@ -412,19 +415,19 @@ const FORM_CONFIGS = {
   },
 
   // In formConfig.js, inside FORM_CONFIGS
-RequestDemo: {
-  fields: ["name", "email", "phone", "course", "branch"],
-  buttonText: "Request a Demo",
-  successMessage: "Thank you! We'll contact you soon.",
-  payloadMap: DEFAULT_PAYLOAD_MAP,
-  staticPayload: {
-    source: "Request Demo - Website",
-    crm_source: "Request Demo - Website",
-    form_type: "RequestDemo",
-    referredby: "RequestDemo",
-    timestamp: () => new Date().toISOString(),
+  RequestDemo: {
+    fields: ["name", "email", "phone", "course", "branch"],
+    buttonText: "Request a Demo",
+    successMessage: "Thank you! We'll contact you soon.",
+    payloadMap: DEFAULT_PAYLOAD_MAP,
+    staticPayload: {
+      source: "Request Demo - Website",
+      crm_source: "Request Demo - Website",
+      form_type: "RequestDemo",
+      referredby: "RequestDemo",
+      timestamp: () => new Date().toISOString(),
+    },
   },
-},
   // Form: banner
   // Button: Enroll Now
   // Pages / Components: src/components/home-page/ui-components/HomepageBanner.jsx, course page banners

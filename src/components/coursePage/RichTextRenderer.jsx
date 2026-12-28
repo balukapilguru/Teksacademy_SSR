@@ -1,6 +1,8 @@
 import Link from "next/link";
 
-const RichTextRenderer = ({ content = [] }) => {
+const DEFAULT_LINK_CLASS = "text-[#012a7f] font-medium  hover:text-[#2a619d]";
+
+const RichTextRenderer = ({ content = [], linkClassName = DEFAULT_LINK_CLASS }) => {
   return (
     <>
       {content.map((item, index) => {
@@ -24,7 +26,7 @@ const RichTextRenderer = ({ content = [] }) => {
             <Link
               key={index}
               href={href}
-              className="text-[#012a7f] font-medium  hover:text-[#2a619d]"
+              className={linkClassName}
             >
               {item.value}
             </Link>
@@ -34,7 +36,7 @@ const RichTextRenderer = ({ content = [] }) => {
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#012a7f] font-medium  hover:text-[#2a619d]"
+              className={linkClassName}
             >
               {item.value}
             </a>

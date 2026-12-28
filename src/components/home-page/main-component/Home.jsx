@@ -49,7 +49,10 @@ export default async function Home() {
   const sectionsConfig = [
     {
       component: (
-        <SuccessStories successStoriesData={homeData?.ourSuccessStories} />
+        <SuccessStories
+          successStoriesData={homeData?.ourSuccessStories}
+          showLearningPlacementCards
+        />
       ),
       bg: "#fff",
       border: "#fff",

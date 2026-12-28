@@ -1,6 +1,10 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 import FooterAdressbar from "../FooterAdressbar";
+
+const termClass =
+  "text-white hover:text-blue-300 font-thin lg:text-xl transition-colors duration-200";
 
 const MostSearchedTerms = ({ data }) => {
   if (!data || !data.courses?.length) {
@@ -17,16 +21,19 @@ const MostSearchedTerms = ({ data }) => {
         </h2> */}
         <div className="p-2 flex flex-wrap items-center gap-1">
           {courses.map((course, index) => {
-            const slug = course
-              .toLowerCase()
-              .replace(/\s+/g, "-")
-              .replace(/[^\w-]+/g, "");
+            // Items are either plain strings or { type: "link", value, url } objects.
+            const isLink = typeof course === "object" && course !== null;
+            const label = isLink ? course.value : course;
 
             return (
               <span key={index} className="flex items-center max-w-8xl">
-                <span className="text-white hover:text-blue-300 font-thin lg:text-xl transition-colors duration-200">
-                  {course}
-                </span>
+                {isLink && course.url ? (
+                  <Link href={course.url} className={termClass}>
+                    {label}
+                  </Link>
+                ) : (
+                  <span className={termClass}>{label}</span>
+                )}
                 {courses.length !== index + 1 && (
                   <span className="mx-1 text-white hidden md:block">|</span>
                 )}

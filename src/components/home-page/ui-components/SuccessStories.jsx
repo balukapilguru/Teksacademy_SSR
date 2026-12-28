@@ -5,7 +5,10 @@ import Image from "next/image";
 import Heading from "@/utility/Heading";
 import GetData from "@/utility/GetData";
 
-const SuccessStories = ({ successStoriesData }) => {
+const SuccessStories = ({
+  successStoriesData,
+  showLearningPlacementCards = false,
+}) => {
   const [activeTab, setActiveTab] = useState("placed");
   const [selectedVideo, setSelectedVideo] = useState(null);
   const [mobileIndex, setMobileIndex] = useState(0);
@@ -24,12 +27,17 @@ const SuccessStories = ({ successStoriesData }) => {
   const videoCards = currentSection?.videoCards || [];
   const placementCards = currentSection?.placementCards || [];
 
+  // Image-only cards (learning tab) carry their picture under `image`, not `thumbnail`.
+  const thumbOf = (item) => item?.thumbnail || item?.image || {};
+
   const heading = successStoriesData?.heading || ["Our Success", "Stories"];
 
-  // Placement cards section is hidden for both tabs. Set to true to show it again.
-  const SHOW_PLACEMENT_CARDS = false;
+  // Placement cards show only on the home page's Learning Experience tab.
+  // Other pages (e.g. branch) keep them hidden.
+  const SHOW_PLACEMENT_CARDS =
+    showLearningPlacementCards && activeTab === "learning";
 
-  const maxLength = Math.min(videoCards.length, placementCards.length);
+  const maxLength = placementCards.length;
    const videoRef = useRef(null);
    const modalRef = useRef(null);
    const handleFullScreen = () => {
@@ -131,8 +139,8 @@ const SuccessStories = ({ successStoriesData }) => {
               >
                 <div className="relative aspect-video">
                   <Image
-                    src={GetData({ url: item.thumbnail?.src })}
-                    alt={item.thumbnail?.alt || item.name}
+                    src={GetData({ url: thumbOf(item).src })}
+                    alt={thumbOf(item).alt || item.name}
                     fill
                     className=" transition-transform duration-300"
                   />
@@ -168,10 +176,10 @@ const SuccessStories = ({ successStoriesData }) => {
                 <div className="relative aspect-video w-full">
                   <Image
                     src={GetData({
-                      url: videoCards[mobileIndex].thumbnail?.src,
+                      url: thumbOf(videoCards[mobileIndex]).src,
                     })}
                     alt={
-                      videoCards[mobileIndex].thumbnail?.alt ||
+                      thumbOf(videoCards[mobileIndex]).alt ||
                       videoCards[mobileIndex].name
                     }
                     fill

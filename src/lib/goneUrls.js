@@ -112,6 +112,16 @@ export const GONE_URLS = new Set([
   "/courses/advance-python",
   "/courses/python/",
 
+
+
+  "/courses/c",
+  "/courses/devops",
+  "/courses/tableau",
+  "/courses/bes",
+  "/courses/bim-course",
+  "/courses/power-bi",
+  "/courses/full-stack-java",
+
   // ----- /_next build assets -----
   "/_next/static/chunks/webpack-3a1c897ad400a06c.js",
   "/_next/static/media/4c285fdca692ea22-s.p.woff2",

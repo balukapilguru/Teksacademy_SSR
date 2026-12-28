@@ -157,7 +157,10 @@ const Banner = ({
 
           {data.description?.type === "richText" ? (
             <div className="mt-2 text-gray-300 text-base text-justify sm:text-lg leading-relaxed">
-              <RichTextRenderer content={data.description.content} />
+              <RichTextRenderer
+                content={data.description.content}
+                linkClassName="text-white font-medium underline decoration-white underline-offset-4 hover:text-gray-200"
+              />
             </div>
           ) : data.description ? (
             <div className="mt-2 text-gray-300 text-base text-justify sm:text-lg leading-relaxed">
